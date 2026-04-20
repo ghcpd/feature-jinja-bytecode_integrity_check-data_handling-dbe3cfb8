@@ -87,8 +87,8 @@ class Bucket:
                 self.reset()
                 return
             # Extract integrity digest and code bytes
-            integrity = remaining[:self._integrity_size]
-            code_bytes = remaining[self._integrity_size:]
+            integrity = remaining[-self._integrity_size:]
+            code_bytes = remaining[:-self._integrity_size]
             if sha1(code_bytes).digest() != integrity:
                 self.reset()
                 return
