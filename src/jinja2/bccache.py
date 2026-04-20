@@ -86,9 +86,9 @@ class Bucket:
             if len(remaining) <= self._integrity_size:
                 self.reset()
                 return
-            # Extract integrity digest and code bytes
-            integrity = remaining[:self._integrity_size]
-            code_bytes = remaining[self._integrity_size:]
+            # Extract code bytes and integrity digest (digest is at the end)
+            code_bytes = remaining[:-self._integrity_size]
+            integrity = remaining[-self._integrity_size:]
             if sha1(code_bytes).digest() != integrity:
                 self.reset()
                 return
